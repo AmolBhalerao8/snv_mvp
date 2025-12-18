@@ -31,13 +31,11 @@ const sizeClass: Record<NonNullable<BaseProps['size']>, string> = {
   md: 'h-11 px-4 text-sm'
 };
 
-export function Button({
-  variant = 'primary',
-  size = 'md',
-  className,
-  children,
-  ...rest
-}: ButtonAsLink | ButtonAsButton) {
+export function Button(props: ButtonAsLink): JSX.Element;
+export function Button(props: ButtonAsButton): JSX.Element;
+export function Button(props: ButtonAsLink | ButtonAsButton) {
+  const { variant = 'primary', size = 'md', className, children, ...rest } = props;
+
   const common = cn(
     'inline-flex items-center justify-center rounded-xl font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
     variantClass[variant],
@@ -45,16 +43,17 @@ export function Button({
     className
   );
 
-  if ('href' in rest && typeof rest.href === 'string') {
+  if ('href' in props) {
+    const href = (props as ButtonAsLink).href;
     return (
-      <Link className={common} href={rest.href}>
+      <Link className={common} href={href}>
         {children}
       </Link>
     );
   }
 
   return (
-    <button className={common} {...rest}>
+    <button className={common} {...(rest as ButtonAsButton)}>
       {children}
     </button>
   );
