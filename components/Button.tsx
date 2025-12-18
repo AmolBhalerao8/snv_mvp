@@ -45,7 +45,7 @@ export function Button({
     className
   );
 
-  if ('href' in rest) {
+  if ('href' in rest && typeof rest.href === 'string') {
     return (
       <Link className={common} href={rest.href}>
         {children}
