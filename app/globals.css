@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+p {
+  line-height: 1.7;
+}
+
+*:focus-visible {
+  outline: none;
+}
+
+::selection {
+  background: rgba(29, 119, 255, 0.22);
+}
